@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandeep Goud | Lead Test Automation Engineer</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface2: #f1f5f9;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent2: #7c3aed;
+      --accent3: #059669;
+      --text: #0f172a;
+      --muted: #64748b;
+      --glow: 0 0 20px rgba(37,99,235,0.2);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 3px; }
+
+    /* ── Particles canvas ── */
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(248,250,252,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700; font-size: 1.1rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.875rem;
+      font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 80px 2rem 2rem;
+      text-align: center;
+    }
+    .hero-inner { max-width: 800px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 999px; padding: 6px 16px;
+      font-size: 0.8rem; color: var(--accent); font-weight: 500;
+      margin-bottom: 2rem;
+      animation: fadeSlideDown 0.8s ease both;
+    }
+    .badge-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent3);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.5); }
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: 1rem;
+      animation: fadeSlideDown 0.8s 0.1s ease both;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .typewriter {
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      color: var(--muted); font-weight: 400;
+      min-height: 2em;
+      animation: fadeSlideDown 0.8s 0.2s ease both;
+    }
+    .typewriter-cursor {
+      display: inline-block; width: 2px; height: 1.2em;
+      background: var(--accent); margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 1.5rem;
+      justify-content: center; margin: 2rem 0;
+      animation: fadeSlideDown 0.8s 0.3s ease both;
+    }
+    .hero-meta-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.875rem; color: var(--muted);
+    }
+    .hero-meta-item svg { color: var(--accent); flex-shrink: 0; }
+    .hero-cta {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeSlideDown 0.8s 0.4s ease both;
+    }
+    .btn {
+      padding: 12px 28px; border-radius: 8px; font-size: 0.9rem;
+      font-weight: 600; cursor: pointer; border: none;
+      text-decoration: none; display: inline-flex; align-items: center;
+      gap: 8px; transition: all 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,212,255,0.35); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* ── SECTION BASE ── */
+    section { position: relative; z-index: 1; padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 800; line-height: 1.2;
+    }
+    .section-title span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* ── SUMMARY ── */
+    .summary-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .summary-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: all 0.3s; cursor: default;
+    }
+    .summary-card:hover {
+      border-color: var(--accent); transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(0,212,255,0.1);
+    }
+    .summary-card-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1rem;
+    }
+    .summary-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .summary-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── SKILLS ── */
+    .skills-section { background: var(--surface); }
+    .skills-tabs {
+      display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+      justify-content: center;
+    }
+    .skill-tab {
+      padding: 8px 20px; border-radius: 999px; font-size: 0.85rem;
+      font-weight: 500; cursor: pointer; border: 1px solid var(--border);
+      background: transparent; color: var(--muted); transition: all 0.2s;
+    }
+    .skill-tab.active, .skill-tab:hover {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-color: transparent; color: #fff;
+    }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+    .skill-chip {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem;
+      text-align: center; font-size: 0.85rem; font-weight: 600;
+      transition: all 0.25s; cursor: default;
+      animation: fadeIn 0.4s ease both;
+    }
+    .skill-chip:hover {
+      border-color: var(--accent); color: var(--accent);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: var(--glow);
+    }
+    .skill-chip .skill-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+
+    /* ── EXPERIENCE ── */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+    .timeline-item {
+      position: relative; margin-bottom: 3rem;
+      animation: fadeSlideRight 0.6s ease both;
+    }
+    .timeline-dot {
+      position: absolute; left: -2.55rem; top: 0.3rem;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 12px rgba(0,212,255,0.5);
+    }
+    .timeline-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.75rem;
+      transition: all 0.3s;
+    }
+    .timeline-card:hover { border-color: var(--accent); box-shadow: 0 8px 30px rgba(0,212,255,0.08); }
+    .timeline-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .timeline-role { font-size: 1.1rem; font-weight: 700; }
+    .timeline-period {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+      color: var(--accent); background: rgba(0,212,255,0.1);
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .timeline-company { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+    .timeline-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .timeline-bullets li {
+      display: flex; gap: 0.75rem; font-size: 0.875rem;
+      color: var(--muted); line-height: 1.6;
+    }
+    .timeline-bullets li::before {
+      content: '▸'; color: var(--accent); flex-shrink: 0; font-size: 0.75rem; margin-top: 2px;
+    }
+    .achievement-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3);
+      border-radius: 8px; padding: 8px 12px; margin-top: 1rem;
+      font-size: 0.82rem; color: var(--accent3); font-weight: 500;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 2rem;
+      display: flex; gap: 1.5rem; align-items: center;
+      max-width: 600px; margin: 0 auto;
+      transition: all 0.3s;
+    }
+    .edu-card:hover { border-color: var(--accent2); transform: translateY(-4px); box-shadow: 0 12px 35px rgba(124,58,237,0.15); }
+    .edu-icon {
+      width: 60px; height: 60px; border-radius: 14px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+    }
+    .edu-degree { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .edu-university { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .edu-period { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent); }
+
+    /* ── AWARDS ── */
+    .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; }
+    .award-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.75rem;
+      transition: all 0.3s; text-align: center;
+    }
+    .award-card:hover { border-color: #f59e0b; transform: translateY(-4px); box-shadow: 0 12px 35px rgba(245,158,11,0.12); }
+    .award-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .award-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .award-detail { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    .contact-section { background: var(--surface); }
+    .contact-inner {
+      max-width: 500px; margin: 0 auto; text-align: center;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem 1.5rem;
+      text-decoration: none; color: var(--text);
+      font-size: 0.9rem; transition: all 0.25s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateX(4px); }
+    .contact-link-icon { font-size: 1.3rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--border);
+      text-align: center; padding: 2rem;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    footer span { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideRight {
+      from { opacity: 0; transform: translateX(-20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Glow divider */
+    .glow-divider {
+      height: 1px; margin: 0;
+      background: linear-gradient(to right, transparent, var(--accent), var(--accent2), transparent);
+      opacity: 0.4;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .edu-card { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ── Particle System ── */
+function initParticles() {
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], animId;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function createParticle() {
+    return {
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.5 + 0.5,
+      dx: (Math.random() - 0.5) * 0.3,
+      dy: (Math.random() - 0.5) * 0.3,
+      opacity: Math.random() * 0.5 + 0.1,
+    };
+  }
+
+  resize();
+  for (let i = 0; i < 120; i++) particles.push(createParticle());
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(37,99,235,${p.opacity * 0.4})`;
+      ctx.fill();
+      p.x += p.dx; p.y += p.dy;
+      if (p.x < 0 || p.x > W) p.dx *= -1;
+      if (p.y < 0 || p.y > H) p.dy *= -1;
+    });
+
+    // draw connecting lines
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const d = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
+        if (d < 100) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(37,99,235,${0.08 * (1 - d / 100)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+    animId = requestAnimationFrame(draw);
+  }
+  draw();
+  window.addEventListener('resize', resize);
+}
+
+/* ── Typing Hook ── */
+function useTypewriter(words, speed = 80, pause = 1800) {
+  const [text, setText] = useState('');
+  const [wordIdx, setWordIdx] = useState(0);
+  const [charIdx, setCharIdx] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = words[wordIdx];
+    let timeout;
+    if (!deleting && charIdx <= current.length) {
+      timeout = setTimeout(() => {
+        setText(current.slice(0, charIdx));
+        setCharIdx(c => c + 1);
+        if (charIdx === current.length) {
+          timeout = setTimeout(() => setDeleting(true), pause);
+        }
+      }, speed);
+    } else if (deleting && charIdx >= 0) {
+      timeout = setTimeout(() => {
+        setText(current.slice(0, charIdx));
+        setCharIdx(c => c - 1);
+        if (charIdx === 0) {
+          setDeleting(false);
+          setWordIdx(w => (w + 1) % words.length);
+        }
+      }, speed / 2);
+    }
+    return () => clearTimeout(timeout);
+  }, [charIdx, deleting, wordIdx]);
+
+  return text;
+}
+
+/* ── Scroll Reveal Hook ── */
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
+/* ── Data ── */
+const skillCategories = {
+  'Automation': [
+    { icon: '🤖', name: 'Selenium WebDriver' },
+    { icon: '🧪', name: 'ACCELQ' },
+    { icon: '🎭', name: 'Playwright' },
+    { icon: '🌿', name: 'Cucumber/BDD' },
+    { icon: '🔄', name: 'REST API Testing' },
+
+  ],
+  'Languages': [
+    { icon: '☕', name: 'Java' },
+    { icon: '🐍', name: 'Python' },
+    { icon: '💛', name: 'JavaScript' },
+    { icon: '📊', name: 'VBA / Excel' },
+    { icon: '🔗', name: 'JSON / HTML' },
+    { icon: '🗄️', name: 'SQL' },
+  ],
+  'Tools & CI/CD': [
+    { icon: '🔧', name: 'Maven' },
+    { icon: '🔬', name: 'TestNG' },
+    { icon: '⚙️', name: 'Jenkins' },
+    { icon: '🐙', name: 'Git / Bitbucket' },
+    { icon: '🖥️', name: 'Claude Code CLI' },
+    { icon: '📋', name: 'Jira / ALM' },
+  ],
+  'Methodologies': [
+    { icon: '🔁', name: 'Agile / Scrum' },
+    { icon: '🧩', name: 'TDD' },
+    { icon: '🥒', name: 'BDD' },
+    { icon: '📊', name: 'Data-Driven' },
+    { icon: '🔗', name: 'CI/CD' },
+    { icon: '🏗️', name: 'Design Patterns' },
+  ],
+};
+
+const experiences = [
+  {
+    role: 'Lead Test Automation Engineer',
+    company: 'ICE, Hyderabad, India',
+    period: 'Aug 2022 – Present',
+    bullets: [
+      'Analyzed business requirements to determine test strategy for automation testing.',
+      'Drove testing activities including functional, security, reliability and performance testing.',
+      'Drove test strategy across functional, security, reliability and performance testing phases.',
+      'Leveraged Claude Code CLI to author and refactor test scripts via natural-language prompts, cutting script development time significantly and enabling rapid iteration on complex automation scenarios.',
+      'Led defect triage meetings, setup TestNG/Extent Reports and analyzed failure reports.',
+    ],
+    achievement: 'Developed test data utility reducing manual effort by 50% per run cycle.',
+    color: '#00d4ff',
+  },
+  {
+    role: 'Senior Software Engineer',
+    company: 'Wells Fargo, Hyderabad, India',
+    period: 'Jul 2016 – Jul 2022',
+    bullets: [
+      'Designed Selenium test automation Data Driven framework; published TestNG reports to stakeholders.',
+      'Delivered critical automation scripts within strict deadlines; revised regression test suites.',
+      'Set up complete CI/CD pipeline with Jenkins for continuous testing.',
+    ],
+    achievement: 'Key architect enhancing data-driven framework — reduced monthly effort by 4 man-days; developed utility saving $5,000/year.',
+    color: '#7c3aed',
+  },
+  {
+    role: 'Consultant',
+    company: 'Capgemini, Hyderabad, India',
+    period: 'Dec 2015 – Jul 2016',
+    bullets: [
+      'Handled testing requirements analysis, test cases and production deployment testing.',
+      'Used Selenium, TestNG, Java, Git, Maven, Jenkins for automation.',
+    ],
+    achievement: 'Increased automation coverage by 20%.',
+    color: '#10b981',
+  },
+  {
+    role: 'Senior Member Technical',
+    company: 'ADP India Pvt. Ltd., Hyderabad, India',
+    period: 'May 2010 – Dec 2015',
+    bullets: [
+      'Carried out testing tasks for implementations and ongoing projects.',
+      'Handled test requirements analysis through production deployment.',
+    ],
+    achievement: 'Created automatic task assignment & productivity tracker tool using Excel Macro & VBA.',
+    color: '#f59e0b',
+  },
+];
+
+const awards = [
+  { icon: '🏆', title: 'WAC Award', detail: 'Wells Fargo Annual Conclave — Singapore, 2019' },
+  { icon: '🥇', title: 'Classic Gold Coin', detail: 'Best Performer of the Year 2018 — Wells Fargo' },
+  { icon: '💡', title: 'iSquare Award', detail: 'Idea + Implementation — Most Significant Value Add — ADP' },
+];
+
+/* ── Components ── */
+function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 30);
+    window.addEventListener('scroll', handler);
+    return () => window.removeEventListener('scroll', handler);
+  }, []);
+  return (
+    <nav style={{ boxShadow: scrolled ? '0 4px 20px rgba(0,0,0,0.4)' : 'none' }}>
+      <div className="nav-logo">&lt;SG /&gt;</div>
+      <div className="nav-links">
+        {['About','Skills','Experience','Education','Awards','Contact'].map(s => (
+          <a key={s} href={`#${s.toLowerCase()}`}>{s}</a>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+function Hero() {
+  const title = useTypewriter([
+    'Lead Test Automation Engineer',
+    'QA Architect & Strategist',
+    'Selenium / ACCELQ Expert',
+    'AI-Assisted Test Developer',
+    'Agile Practitioner',
+  ]);
+
+  return (
+    <section className="hero" id="about">
+      <div className="hero-inner">
+        <div className="hero-badge">
+          <span className="badge-dot"></span>
+          10+ Years Experience · Open to Opportunities
+        </div>
+        <h1>Sandeep <span>Goud</span></h1>
+        <p className="typewriter">
+          {title}<span className="typewriter-cursor"></span>
+        </p>
+        <div className="hero-meta">
+          <span className="hero-meta-item">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            sandeepgoud88@gmail.com
+          </span>
+          <span className="hero-meta-item">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            +91 98856•••••
+          </span>
+          <span className="hero-meta-item">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Hyderabad, India
+          </span>
+        </div>
+        <div className="hero-cta">
+          <a className="btn btn-primary" href="#contact">Get in Touch</a>
+          <a className="btn btn-outline" href="#experience">View Experience</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SummaryCards() {
+  const cards = [
+    { icon: '🎯', bg: 'rgba(0,212,255,0.1)', title: '10+ Years in QA', body: 'Extensive career spanning automation, performance, security, and functional testing across top-tier companies.' },
+    { icon: '🤖', bg: 'rgba(124,58,237,0.1)', title: 'AI-Assisted Testing', body: 'Leverages Claude Code CLI to author, refactor, and debug test suites through natural-language prompts — turning hours of boilerplate into minutes. This AI-first workflow keeps test coverage ahead of every sprint and dramatically reduces manual coding overhead.' },
+    { icon: '🏗️', bg: 'rgba(16,185,129,0.1)', title: 'Framework Architect', body: 'Expert in building TDD, BDD, Data-Driven frameworks using Selenium, Cucumber, TestNG and Maven.' },
+    { icon: '👥', bg: 'rgba(245,158,11,0.1)', title: 'Team Leadership', body: 'Experienced in training and managing teams of up to 8 Automation Engineers across Agile sprints.' },
+  ];
+  return (
+    <section style={{ paddingTop: '2rem', paddingBottom: '4rem' }}>
+      <div className="container">
+        <div className="summary-grid">
+          {cards.map((c, i) => (
+            <div className="summary-card reveal" key={i} style={{ animationDelay: `${i * 0.1}s` }}>
+              <div className="summary-card-icon" style={{ background: c.bg }}>{c.icon}</div>
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  const [active, setActive] = useState('Automation');
+  return (
+    <section className="skills-section" id="skills">
+      <div className="container">
+        <div className="section-header reveal">
+          <div className="section-label">// skills</div>
+          <h2 className="section-title">Tools &amp; <span>Technologies</span></h2>
+        </div>
+        <div className="skills-tabs reveal">
+          {Object.keys(skillCategories).map(cat => (
+            <button key={cat} className={`skill-tab ${active === cat ? 'active' : ''}`}
+              onClick={() => setActive(cat)}>{cat}</button>
+          ))}
+        </div>
+        <div className="skills-grid">
+          {skillCategories[active].map((s, i) => (
+            <div key={s.name} className="skill-chip" style={{ animationDelay: `${i * 0.06}s` }}>
+              <div className="skill-icon">{s.icon}</div>
+              {s.name}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Experience() {
+  return (
+    <section id="experience" style={{ paddingBottom: '4rem' }}>
+      <div className="container">
+        <div className="section-header reveal">
+          <div className="section-label">// experience</div>
+          <h2 className="section-title">Professional <span>Journey</span></h2>
+        </div>
+        <div className="timeline">
+          {experiences.map((exp, i) => (
+            <div className="timeline-item reveal" key={i} style={{ transitionDelay: `${i * 0.1}s` }}>
+              <div className="timeline-dot" style={{ background: `linear-gradient(135deg, ${exp.color}, ${exp.color}88)`, boxShadow: `0 0 12px ${exp.color}55` }}></div>
+              <div className="timeline-card">
+                <div className="timeline-header">
+                  <span className="timeline-role">{exp.role}</span>
+                  <span className="timeline-period" style={{ background: `${exp.color}18`, color: exp.color }}>{exp.period}</span>
+                </div>
+                <div className="timeline-company">📍 {exp.company}</div>
+                <ul className="timeline-bullets">
+                  {exp.bullets.map((b, j) => <li key={j}>{b}</li>)}
+                </ul>
+                <div className="achievement-badge">
+                  🏅 <strong>Achievement:</strong> {exp.achievement}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Education() {
+  return (
+    <section id="education" style={{ background: 'var(--surface)', padding: '5rem 2rem' }}>
+      <div className="container">
+        <div className="section-header reveal">
+          <div className="section-label">// education</div>
+          <h2 className="section-title">Academic <span>Background</span></h2>
+        </div>
+        <div className="edu-card reveal">
+          <div className="edu-icon">🎓</div>
+          <div>
+            <div className="edu-degree">Master of Computer Applications (MCA)</div>
+            <div className="edu-university">Osmania University, Hyderabad, India</div>
+            <div className="edu-period">Sep 2011 – Aug 2015</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Awards() {
+  return (
+    <section id="awards" style={{ padding: '5rem 2rem' }}>
+      <div className="container">
+        <div className="section-header reveal">
+          <div className="section-label">// accomplishments</div>
+          <h2 className="section-title">Awards &amp; <span>Recognition</span></h2>
+        </div>
+        <div className="awards-grid">
+          {awards.map((a, i) => (
+            <div className="award-card reveal" key={i} style={{ transitionDelay: `${i * 0.12}s` }}>
+              <div className="award-icon">{a.icon}</div>
+              <div className="award-title">{a.title}</div>
+              <div className="award-detail">{a.detail}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section className="contact-section" id="contact" style={{ padding: '5rem 2rem' }}>
+      <div className="container">
+        <div className="section-header reveal">
+          <div className="section-label">// contact</div>
+          <h2 className="section-title">Let's <span>Connect</span></h2>
+        </div>
+        <div className="contact-inner reveal">
+          <p style={{ color: 'var(--muted)', marginBottom: '1rem' }}>
+            Open to new opportunities, collaborations, and interesting conversations.
+          </p>
+          <div className="contact-links">
+            <a className="contact-link" href="mailto:sandeepgoud88@gmail.com">
+              <span className="contact-link-icon">📧</span>
+              <div>
+                <div style={{ fontWeight: 600 }}>Email</div>
+                <div style={{ fontSize: '0.82rem', color: 'var(--muted)' }}>sandeepgoud88@gmail.com</div>
+              </div>
+            </a>
+            <a className="contact-link" href="#">
+              <span className="contact-link-icon">📱</span>
+              <div>
+                <div style={{ fontWeight: 600 }}>Phone</div>
+                <div style={{ fontSize: '0.82rem', color: 'var(--muted)' }}>+91 98856•••••</div>
+              </div>
+            </a>
+            <div className="contact-link" style={{ cursor: 'default' }}>
+              <span className="contact-link-icon">📍</span>
+              <div>
+                <div style={{ fontWeight: 600 }}>Location</div>
+                <div style={{ fontSize: '0.82rem', color: 'var(--muted)' }}>Hyderabad, India</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function App() {
+  useReveal();
+  useEffect(() => { initParticles(); }, []);
+
+  return (
+    <>
+      <Nav />
+      <Hero />
+      <div className="glow-divider"></div>
+      <SummaryCards />
+      <div className="glow-divider"></div>
+      <Skills />
+      <div className="glow-divider"></div>
+      <Experience />
+      <div className="glow-divider"></div>
+      <Education />
+      <div className="glow-divider"></div>
+      <Awards />
+      <div className="glow-divider"></div>
+      <Contact />
+      <footer>
+        <p>Crafted with ❤️ · <span>Sandeep Goud</span> · Lead Automation Engineer · {new Date().getFullYear()}</p>
+      </footer>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
